@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Register</h2>
+
+    <input type="text" id="regUsername" placeholder="Buat Username">
+    <input type="password" id="regPassword" placeholder="Buat Password">
+
+    <button onclick="register()">Register</button>
+
+    <div class="result" id="result"></div>
+    <br>
+    <a href="index.html">← Kembali ke Login</a>
+  </div>
+
+  <script>
+    function register() {
+      var u = document.getElementById("regUsername").value;
+      var p = document.getElementById("regPassword").value;
+
+      if (u === "" || p === "") {
+        result.style.color = "red";
+        result.innerHTML = "Semua data wajib diisi";
+        return;
+      }
+
+      localStorage.setItem("username", u);
+      localStorage.setItem("password", p);
+
+      result.style.color = "green";
+      result.innerHTML = "Register berhasil!";
+    }
+  </script>
+
+</body>
+</html>
