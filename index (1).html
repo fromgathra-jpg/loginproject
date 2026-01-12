@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function login() {
+      var u = document.getElementById("username").value;
+      var p = document.getElementById("password").value;
+
+      var su = localStorage.getItem("username");
+      var sp = localStorage.getItem("password");
+
+      if (u === su && p === sp) {
+        result.style.color = "green";
+        result.innerHTML = "Selamat, Anda LULUS";
+      } else {
+        result.style.color = "red";
+        result.innerHTML = "Maaf, Anda TIDAK LULUS";
+      }
+    }
+  </script>
+
+</body>
+</html>
